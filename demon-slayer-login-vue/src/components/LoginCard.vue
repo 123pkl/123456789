@@ -1,7 +1,9 @@
 <script setup>
 import { ref, onMounted } from 'vue'
+import { useRouter } from 'vue-router'
 import { loginAccount, loginDemo, registeredCount } from '../utils/accounts.js'
 
+const router = useRouter()
 const card = ref(null)
 const user = ref('')
 const pass = ref('')
@@ -53,6 +55,11 @@ function handleDemo() {
 // 登录成功后进入炭治郎战斗页（Vite 通过 /tanjiro-battle.html 提供，与本项目同源）
 function enterBattle() {
   window.location.href = '/tanjiro-battle.html'
+}
+
+// 恶鬼录：查阅上弦鬼与鬼王、选择讨伐对象（无需登录即可访问）
+function goCodex() {
+  router.push('/demons')
 }
 </script>
 
@@ -109,6 +116,7 @@ function enterBattle() {
     <button type="button" class="btn-demo" @click="handleDemo">⚡ 以炭治郎身份体验</button>
 
     <div class="signup">尚无队籍？<router-link to="/register">申请加入鬼杀队</router-link></div>
+    <div class="codex-entry"><router-link to="/demons">◈ 恶鬼录 · 查阅上弦鬼与鬼王，择其一拔刀讨伐</router-link></div>
     <div class="footnote">— 全集中 · 常中 · 呼吸 —</div>
 
     <!-- 登录成功遮罩：Teleport 挂载到 body，避免被卡片的 backdrop-filter 限制为局部定位 -->
@@ -119,6 +127,7 @@ function enterBattle() {
         <p>{{ welcomeText }}</p>
         <div class="overlay-actions">
           <button class="overlay-primary" @click="enterBattle">拔 刀 · 进 入 战 场</button>
+          <button class="overlay-ghost" @click="goCodex">◈ 恶鬼录 · 选择对手</button>
           <button class="overlay-ghost" @click="showOverlay = false">稍 后</button>
         </div>
       </div>

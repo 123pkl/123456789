@@ -244,6 +244,102 @@ canvas#fx{position:absolute;inset:0;z-index:3;pointer-events:none}
   .hint,.audio{bottom:calc(20px + 88px)}
   .hint{display:none}
 }
+/* ============ 讨伐模式（由恶鬼录 ?demon=id 进入） ============ */
+.foePanel{display:none;position:absolute;top:88px;left:50%;transform:translateX(-50%);
+  z-index:9;width:min(430px,86vw);text-align:center;pointer-events:none}
+.challenge .foePanel{display:block}
+.foeHead{display:flex;align-items:baseline;justify-content:center;gap:12px;flex-wrap:wrap}
+.foeHead .foeRank{font-size:11px;letter-spacing:.3em;color:var(--sub)}
+.foeHead b{font-size:19px;letter-spacing:.16em;color:var(--c3);font-weight:400;
+  text-shadow:0 0 18px var(--glow)}
+.foeHead .foeHpNum{font-family:system-ui,sans-serif;font-size:11px;letter-spacing:.1em;color:var(--c1)}
+.hpTrack{margin-top:10px;height:7px;border:1px solid var(--line);border-radius:6px;
+  background:rgba(0,0,0,.55);overflow:hidden;box-shadow:inset 0 0 12px rgba(0,0,0,.6)}
+.hpFill{height:100%;width:100%;border-radius:5px;
+  background:linear-gradient(90deg,var(--c2),var(--c1),var(--c3));
+  box-shadow:0 0 14px var(--glow);transition:width .28s cubic-bezier(.2,.8,.2,1)}
+.foeArt{margin-top:9px;font-size:10.5px;letter-spacing:.14em;color:var(--sub)}
+.combo{margin-top:6px;font-family:system-ui,sans-serif;font-size:10px;letter-spacing:.22em;
+  color:var(--c1);opacity:.85}
+
+/* 席位纹章：补足「鬼在场上」的存在感 */
+.foeSigil{display:none;position:absolute;right:9%;top:38%;width:min(24vh,220px);height:min(24vh,220px);
+  z-index:2;border-radius:50%;place-items:center;pointer-events:none;
+  border:1px solid var(--line);box-shadow:0 0 60px var(--deep),inset 0 0 60px var(--deep);
+  animation:sigilPulse 6s ease-in-out infinite}
+.challenge .foeSigil{display:grid}
+@keyframes sigilPulse{0%,100%{opacity:.7}50%{opacity:1}}
+.foeSigil span{font-size:clamp(56px,9vh,96px);color:var(--c1);opacity:.34;
+  text-shadow:0 0 30px var(--glow);line-height:1}
+.foeSigil::after{content:"";position:absolute;inset:12%;border:1px dashed var(--line);border-radius:50%}
+
+/* 讨伐模式下配色由对手决定，隐藏呼吸法切换 */
+.challenge .switch{display:none}
+.challenge .hint{color:var(--c1)}
+.challenge .hero{top:25%;max-width:min(46vw,620px)}
+.challenge .title .jp{font-size:clamp(34px,5vw,76px);letter-spacing:.04em}
+.challenge .title .cn{letter-spacing:.3em}
+.challenge .tagline{font-size:12px;line-height:1.85;max-width:440px;
+  display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden}
+
+/* 伤害数字 */
+.dmgLayer{position:absolute;inset:0;z-index:9;pointer-events:none;overflow:hidden}
+.dmg{position:absolute;font-family:system-ui,sans-serif;font-weight:700;
+  font-size:26px;letter-spacing:.04em;color:var(--c3);
+  text-shadow:0 0 14px var(--glow),0 0 30px var(--glow);
+  animation:dmgUp .85s cubic-bezier(.2,.8,.2,1) forwards}
+.dmg.crit{font-size:38px;color:#fff}
+@keyframes dmgUp{
+  0%{opacity:0;transform:translate(-50%,0) scale(.6)}
+  18%{opacity:1;transform:translate(-50%,-14px) scale(1.12)}
+  100%{opacity:0;transform:translate(-50%,-78px) scale(1)}
+}
+
+/* 鬼的血鬼术反击提示 */
+.counter{position:absolute;left:50%;top:31%;transform:translateX(-50%);z-index:9;
+  width:min(86vw,720px);padding:12px 20px;font-size:12px;line-height:1.9;letter-spacing:.12em;
+  color:var(--c3);text-align:center;
+  background:linear-gradient(90deg,transparent,var(--deep),transparent);
+  border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+  text-shadow:0 0 16px var(--glow);pointer-events:none;
+  animation:counterGo 1.9s ease forwards}
+@keyframes counterGo{
+  0%{opacity:0;transform:translateX(-50%) translateY(10px)}
+  16%,70%{opacity:1;transform:translateX(-50%) translateY(0)}
+  100%{opacity:0;transform:translateX(-50%) translateY(-12px)}
+}
+
+/* 讨伐结算 */
+.result{position:absolute;inset:0;z-index:12;display:flex;align-items:center;justify-content:center;
+  background:radial-gradient(circle at 50% 45%,rgba(20,4,8,.72),rgba(2,1,2,.95) 72%);
+  backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
+  opacity:0;visibility:hidden;transition:opacity .6s ease,visibility .6s;text-align:center;padding:20px}
+.result.show{opacity:1;visibility:visible}
+.resultInner{animation:fadeUp .9s ease both;max-width:min(90vw,640px)}
+.resultSeal{width:88px;height:88px;margin:0 auto;border-radius:50%;display:grid;place-items:center;
+  font-size:40px;color:var(--c3);border:2px solid var(--c1);
+  box-shadow:0 0 0 3px rgba(255,255,255,.06),0 0 50px var(--glow)}
+.resultKicker{margin-top:26px;font-size:13px;letter-spacing:.6em;color:var(--c1)}
+.result h2{margin-top:12px;font-size:clamp(24px,3.4vw,40px);font-weight:400;letter-spacing:.18em;color:var(--c3)}
+.resultStats{margin-top:14px;font-family:system-ui,sans-serif;font-size:12px;letter-spacing:.2em;color:var(--sub)}
+.resultQuote{margin-top:18px;font-size:13px;line-height:2;letter-spacing:.1em;color:var(--sub)}
+.resultActions{margin-top:34px;display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.resultActions button{font-family:inherit;font-size:12px;letter-spacing:.24em;padding:12px 28px;
+  border:1px solid var(--line);color:var(--c3);background:rgba(255,255,255,.03);
+  cursor:pointer;transition:.3s ease}
+.resultActions button:hover{border-color:var(--c1);background:var(--deep);box-shadow:0 0 20px var(--glow)}
+.resultActions .primary{background:linear-gradient(135deg,var(--c2),var(--c1));
+  border-color:var(--c1);color:#08060a;font-weight:700}
+
+@media(max-width:720px){
+  .foePanel{top:70px;width:90vw}
+  .foeHead b{font-size:15px}
+  .foeSigil{right:4%;top:46%;width:110px;height:110px}
+  .challenge .hero{top:26%;max-width:86vw}
+  .challenge .title .jp{font-size:clamp(30px,8vw,52px)}
+  .counter{font-size:11px}
+}
+
 @media(prefers-reduced-motion:reduce){
   *{animation-duration:.001s!important;animation-iteration-count:1!important}
 }
@@ -256,6 +352,8 @@ canvas#fx{position:absolute;inset:0;z-index:3;pointer-events:none}
     <div class="waves"></div>
     <div class="speed"></div>
     <div class="ring"></div>
+    <!-- 讨伐模式：对手席位纹章 -->
+    <div class="foeSigil"><span id="sigilText">壱</span></div>
     <div class="scar s1"></div>
     <div class="scar s2"></div>
 
@@ -364,6 +462,18 @@ canvas#fx{position:absolute;inset:0;z-index:3;pointer-events:none}
       <div class="seal">滅</div>
     </div>
 
+    <!-- 讨伐模式：对手席位 / 名字 / 体力条 -->
+    <div class="foePanel" id="foePanel">
+      <div class="foeHead">
+        <span class="foeRank" id="foeRank">上弦之壹</span>
+        <b id="foeName">黒死牟</b>
+        <span class="foeHpNum" id="foeHpNum">200 / 200</span>
+      </div>
+      <div class="hpTrack"><div class="hpFill" id="hpFill"></div></div>
+      <div class="foeArt" id="foeArt">血鬼术 · 月之呼吸</div>
+      <div class="combo" id="combo">连斩 0</div>
+    </div>
+
     <div class="hero">
       <div class="kicker" id="kicker">全集中の呼吸</div>
       <h1 class="title">
@@ -387,6 +497,22 @@ canvas#fx{position:absolute;inset:0;z-index:3;pointer-events:none}
 
     <div class="deck" id="deck"></div>
     <div class="slashLayer" id="slashLayer"></div>
+    <div class="dmgLayer" id="dmgLayer"></div>
+
+    <!-- 讨伐结算 -->
+    <div class="result" id="result">
+      <div class="resultInner">
+        <div class="resultSeal">滅</div>
+        <div class="resultKicker">悪 鬼 滅 殺</div>
+        <h2 id="resultName">讨伐成功</h2>
+        <p class="resultStats" id="resultStats">挥刀 0 次 · 用时 0 秒</p>
+        <p class="resultQuote" id="resultQuote"></p>
+        <div class="resultActions">
+          <button type="button" class="primary" id="againBtn">再 战</button>
+          <button type="button" id="backCodexBtn">返 回 恶 鬼 录</button>
+        </div>
+      </div>
+    </div>
   </div>
 </div>
 
@@ -399,6 +525,10 @@ canvas#fx{position:absolute;inset:0;z-index:3;pointer-events:none}
   var deck = document.getElementById('deck');
   var canvas = document.getElementById('fx');
   var ctx = canvas.getContext('2d');
+
+  /* ---------- 讨伐模式状态（由恶鬼录 ?demon=id 激活） ---------- */
+  var challenge = null, wantCodex = false;
+  var foeHp = 0, foeMax = 0, hits = 0, cleared = false, startTime = 0;
 
   /* ---------- 数据 ---------- */
   var FORMS = {
@@ -564,7 +694,7 @@ canvas#fx{position:absolute;inset:0;z-index:3;pointer-events:none}
   requestAnimationFrame(tick);
 
   /* ---------- 斩击 ---------- */
-  function slash(x,y){
+  function slash(x,y,forcedLabel){
     if(x===undefined){ x = W*(0.38+Math.random()*.45); y = H*(0.24+Math.random()*.42); }
     var ang = -34 + Math.random()*26;
     var el = document.createElement('div');
@@ -583,22 +713,31 @@ canvas#fx{position:absolute;inset:0;z-index:3;pointer-events:none}
     setTimeout(function(){ scene.classList.remove('shake'); }, 360);
     burst(x,y, mode==='fire'?70:56);
     playSlash();
-    var d = FORMS[mode];
-    var f = d.list[(Math.random()*d.list.length)|0];
-    document.getElementById('formName').textContent = f[0]+'ノ型　'+f[1];
+    // 传了指定招式名就用它（修掉原本「先设指定剑型又被随机覆盖」的问题）
+    var label = forcedLabel;
+    if(!label){
+      var d = FORMS[mode];
+      var f = d.list[(Math.random()*d.list.length)|0];
+      label = f[0]+'ノ型　'+f[1];
+    }
+    document.getElementById('formName').textContent = label;
   }
 
   /* 自动斩击，让画面持续有动作 */
   setInterval(function(){
-    if(document.hidden) return;
+    if(document.hidden || cleared) return;
     slash();
   }, 4600);
   setTimeout(function(){ slash(W*.62,H*.4); }, 1400);
 
   /* ---------- 交互 ---------- */
   scene.addEventListener('click', function(e){
-    if(e.target.closest('.modeBtn') || e.target.closest('.audio') || e.target.closest('.formCard')) return;
-    slash(e.clientX, e.clientY);
+    if(e.target.closest('.modeBtn') || e.target.closest('.audio') ||
+       e.target.closest('.formCard') || e.target.closest('.backBtn') ||
+       e.target.closest('.result')) return;
+    // 讨伐模式下「挥刀」即造成伤害；自动斩击与结算后不扣血
+    if(challenge && !cleared) attack(1, e.clientX, e.clientY);
+    else slash(e.clientX, e.clientY);
   });
   document.querySelectorAll('.modeBtn').forEach(function(b){
     b.addEventListener('click', function(e){ e.stopPropagation(); setMode(b.getAttribute('data-mode')); });
@@ -608,11 +747,14 @@ canvas#fx{position:absolute;inset:0;z-index:3;pointer-events:none}
     if(!card) return;
     e.stopPropagation();
     var f = FORMS[mode].list[+card.getAttribute('data-i')];
-    document.getElementById('formName').textContent = f[0]+'ノ型　'+f[1];
-    slash(W*(.45+Math.random()*.2), H*(.32+Math.random()*.2));
+    var label = f[0]+'ノ型　'+f[1];
+    var ax = W*(.45+Math.random()*.2), ay = H*(.32+Math.random()*.2);
+    // 指定剑型在讨伐模式下是「重击」，伤害 ×1.6
+    if(challenge && !cleared) attack(1.6, ax, ay, label);
+    else slash(ax, ay, label);
   });
   document.addEventListener('keydown', function(e){
-    if(e.code==='Space'){ e.preventDefault(); slash(); }
+    if(e.code==='Space'){ e.preventDefault(); if(challenge && !cleared) attack(1); else slash(); }
     if(e.key==='1') setMode('water');
     if(e.key==='2') setMode('fire');
   });
@@ -661,6 +803,8 @@ canvas#fx{position:absolute;inset:0;z-index:3;pointer-events:none}
   }
   backBtn.addEventListener('click', function(e){
     e.stopPropagation(); // 避免冒泡到 scene 触发挥刀
+    // 讨伐模式：回恶鬼录重选对手，保留登录态（不清除 session/token）
+    if(wantCodex){ goCodex(); return; }
     try{
       localStorage.removeItem('kimetsu_session_v1');
       localStorage.removeItem('kimetsu_token_v1');
@@ -670,6 +814,133 @@ canvas#fx{position:absolute;inset:0;z-index:3;pointer-events:none}
       ? 'http://localhost:5173/#/login'
       : '/#/login';
   });
+
+  /* ==================================================================
+   * 讨伐模式
+   * ------------------------------------------------------------------
+   * 恶鬼录（/#/demons）选中鬼后，把资料写入 localStorage 的
+   * kimetsu_challenge_v1，再以 /tanjiro-battle.html?demon=<id> 进入。
+   * 本页只认「URL 里的 id 与 localStorage 里的 id 一致」的情况，
+   * 因此不带参数直接访问时，仍是原来的炭治郎展示页，行为完全不变。
+   * ================================================================== */
+  function queryParam(name){
+    var m = new RegExp('[?&]' + name + '=([^&]*)').exec(location.search || '');
+    return m ? decodeURIComponent(m[1]) : '';
+  }
+  function readChallenge(id){
+    if(!id) return null;
+    try{
+      var raw = localStorage.getItem('kimetsu_challenge_v1');
+      if(!raw) return null;
+      var d = JSON.parse(raw);
+      if(!d || d.id !== id || !d.theme || typeof d.hp !== 'number') return null;
+      return d;
+    }catch(e){ return null; }
+  }
+  function goCodex(){
+    window.location.href = (location.protocol === 'file:')
+      ? 'http://localhost:5173/#/demons' : '/#/demons';
+  }
+  function applyTheme(t){
+    // 覆盖 stage 上的主题变量；inline style 优先于 [data-mode=fire] 规则
+    ['bg','bg2','c1','c2','c3','glow','deep','line'].forEach(function(k){
+      if(t[k]) stage.style.setProperty('--' + k, t[k]);
+    });
+    readColors(); // 粒子取色同步换成对手配色
+  }
+  function renderFoe(){
+    document.getElementById('hpFill').style.width = (foeMax ? (foeHp/foeMax*100) : 0) + '%';
+    document.getElementById('foeHpNum').textContent = foeHp + ' / ' + foeMax;
+    document.getElementById('combo').textContent = '连斩 ' + hits;
+  }
+  function floatDamage(x,y,n,crit){
+    var el = document.createElement('div');
+    el.className = 'dmg' + (crit ? ' crit' : '');
+    el.textContent = '-' + n + (crit ? ' 会心' : '');
+    el.style.left = x + 'px';
+    el.style.top = (y - 30) + 'px';
+    document.getElementById('dmgLayer').appendChild(el);
+    setTimeout(function(){ el.remove(); }, 900);
+  }
+  function showCounter(){
+    var mv = (challenge.moves && challenge.moves.length)
+      ? challenge.moves[(Math.random()*challenge.moves.length)|0][2] : challenge.art;
+    var el = document.createElement('div');
+    el.className = 'counter';
+    el.textContent = '血鬼術 · ' + mv + '　／　' + (challenge.quote || '');
+    scene.appendChild(el);
+    setTimeout(function(){ el.remove(); }, 1950);
+    scene.classList.remove('shake'); void scene.offsetWidth; scene.classList.add('shake');
+  }
+  function victory(){
+    cleared = true;
+    var sec = Math.max(1, Math.round((Date.now() - startTime)/1000));
+    document.getElementById('resultName').textContent = challenge.name + ' · 讨伐成功';
+    document.getElementById('resultStats').textContent = '挥刀 ' + hits + ' 次 · 用时 ' + sec + ' 秒';
+    document.getElementById('resultQuote').textContent = challenge.quote || '';
+    document.getElementById('result').classList.add('show');
+    burst(W*.6, H*.42, 150);
+    slash(W*.6, H*.4);
+  }
+  function resetBattle(){
+    foeHp = foeMax; hits = 0; cleared = false; startTime = Date.now();
+    document.getElementById('result').classList.remove('show');
+    renderFoe();
+  }
+  function attack(mult, x, y, label){
+    if(!challenge || cleared) return;
+    if(x === undefined) x = W*(0.38+Math.random()*.45);
+    if(y === undefined) y = H*(0.24+Math.random()*.42);
+    slash(x, y, label);            // 原有刀光 / 震屏 / 粒子 / 音效
+    var crit = Math.random() < 0.18;
+    var dmg = Math.round((8 + Math.random()*9) * mult * (crit ? 2 : 1));
+    foeHp = Math.max(0, foeHp - dmg);
+    hits++;
+    floatDamage(x, y, dmg, crit);
+    renderFoe();
+    if(foeHp <= 0){ victory(); return; }
+    if(hits % 4 === 0) showCounter(); // 每四刀来一次血鬼术反击，纯氛围
+  }
+
+  document.getElementById('againBtn').addEventListener('click', function(e){
+    e.stopPropagation(); resetBattle();
+  });
+  document.getElementById('backCodexBtn').addEventListener('click', function(e){
+    e.stopPropagation(); goCodex();
+  });
+
+  var demonId = queryParam('demon');
+  if(demonId) wantCodex = true;
+  challenge = readChallenge(demonId);
+
+  if(challenge){
+    stage.classList.add('challenge');
+    applyTheme(challenge.theme);
+    foeMax = challenge.hp; foeHp = foeMax;
+    hits = 0; cleared = false; startTime = Date.now();
+
+    document.getElementById('foeRank').textContent = challenge.rank;
+    document.getElementById('foeName').textContent = challenge.jp;
+    document.getElementById('foeArt').textContent = '血鬼术 · ' + challenge.art;
+    document.getElementById('sigilText').textContent = challenge.rankShort || '鬼';
+
+    document.getElementById('kicker').textContent = challenge.rank + ' · ' + (challenge.rankNote || '');
+    document.querySelector('.title .jp').textContent = challenge.jp;
+    document.querySelector('.title .cn').textContent = challenge.name;
+    document.getElementById('formName').textContent = '壱ノ型　水面斬り';
+    document.getElementById('tagline').textContent = challenge.intro;
+    document.getElementById('vertical').textContent = challenge.quote || '悪鬼滅殺';
+    document.querySelector('.hint').innerHTML = '<i></i>点击画面挥刀 · 削减「' + challenge.name + '」的体力';
+    var capEl = deck.querySelector('.cap');
+    if(capEl) capEl.textContent = '水の呼吸 · SWORD FORMS · 点击剑型重击 ×1.6';
+    backBtn.textContent = '← 返回恶鬼录';
+    document.title = '讨伐 · ' + challenge.name + ' · 全集中の呼吸';
+    renderFoe();
+  } else if(demonId){
+    // localStorage 被禁用或资料被清：给出明确指引，不误入普通展示页
+    document.querySelector('.hint').innerHTML = '<i></i>未读取到对手资料，请从恶鬼录重新选择';
+    backBtn.textContent = '← 返回恶鬼录';
+  }
 })();
 </script>
 </body>

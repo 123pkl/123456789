@@ -12,5 +12,7 @@ for /f "tokens=5" %%P in ('netstat -ano ^| findstr ":5173" ^| findstr "LISTENING
     echo   Killing frontend PID=%%P
     taskkill /F /PID %%P >nul 2>&1
 )
+taskkill /FI "WINDOWTITLE eq Kimetsu-Backend-8081*" /F /T >nul 2>&1
+taskkill /FI "WINDOWTITLE eq Kimetsu-Frontend-5173*" /F /T >nul 2>&1
 echo Done.
 timeout /t 2 /nobreak >nul
