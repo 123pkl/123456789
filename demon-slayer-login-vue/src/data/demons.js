@@ -6,6 +6,7 @@
  *  - 选中对手后由 setChallenge() 写入 localStorage，根目录的独立战斗页
  *    tanjiro-battle.html 读取同一份数据，避免两处资料不同步。
  *  - theme 字段用于覆盖战斗页的 CSS 变量，让每个鬼有自己的战场配色。
+ *  - portrait 字段指向 public/portraits 下按角色裁好的肖像，供图鉴卡片使用。
  *
  * 席位说明：半天狗战死后，鸣女被无惨提拔为上弦之肆，
  * 故两人分别标注「前任 / 继任」，均列为可挑战对象。
@@ -13,8 +14,31 @@
 
 export const CHALLENGE_KEY = 'kimetsu_challenge_v1'
 
+/**
+ * 恶鬼录肖像：由用户提供的「上弦群像绘卷」按角色逐一裁切而来，
+ * 另有黑死牟的高清单人立绘单独用于上弦之壹。
+ * 文件放在前端 public/portraits，图鉴卡片与卷首群像共用这一处路径。
+ * 半天狗（及妓夫太郎）未出现在这张绘卷中，hantengu 留空，
+ * 卡片会渲染「画像未收录」占位，待补照片后填入路径即可。
+ */
+const PORTRAITS = {
+  muzan: '/portraits/muzan.jpg',
+  kokushibo: '/portraits/kokushibo.jpg',
+  doma: '/portraits/doma.jpg',
+  akaza: '/portraits/akaza.jpg',
+  hantengu: '',
+  nakime: '/portraits/nakime.jpg',
+  gyokko: '/portraits/gyokko.jpg',
+  daki: '/portraits/daki.jpg'
+}
+
+/** 给每个鬼挂上对应肖像；缺照片时为空串，模板会渲染占位框 */
+function withPortrait(d) {
+  return { ...d, portrait: PORTRAITS[d.id] || '' }
+}
+
 /** 鬼王单独一档，图鉴中置顶、独立大卡 */
-export const DEMON_KING = {
+export const DEMON_KING = withPortrait({
   id: 'muzan',
   rank: '鬼王',
   rankShort: '王',
@@ -43,7 +67,7 @@ export const DEMON_KING = {
     glow: 'rgba(255,59,87,.55)', deep: 'rgba(140,13,34,.24)',
     line: 'rgba(255,59,87,.24)'
   }
-}
+})
 
 /** 上弦六席 + 继任者，按剧情中的席位从壹到陆排列 */
 export const UPPER_MOONS = [
@@ -250,7 +274,7 @@ export const UPPER_MOONS = [
       line: 'rgba(255,127,182,.24)'
     }
   }
-]
+].map(withPortrait)
 
 /** 图鉴展示顺序：鬼王置顶，其后按席位排列 */
 export const ALL_DEMONS = [DEMON_KING, ...UPPER_MOONS]

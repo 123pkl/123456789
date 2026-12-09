@@ -63,6 +63,11 @@ function logout() {
 
     <!-- 鬼王 · 独立大卡 -->
     <article class="king" :style="themeVars(DEMON_KING)">
+      <!-- 鬼王肖像 · 取自上弦群像绘卷 -->
+      <div class="king-photo">
+        <img v-if="DEMON_KING.portrait" :src="DEMON_KING.portrait" :alt="DEMON_KING.name" />
+        <span class="photo-tag">鬼 王 · 写 真</span>
+      </div>
       <div class="king-left">
         <div class="rank-badge king-badge"><span>王</span></div>
         <div class="king-name">
@@ -92,8 +97,22 @@ function logout() {
 
     <div class="section-label"><span>上 弦 之 六 席</span><i></i><small>UPPER MOONS · 壹 至 陆</small></div>
 
+    <!-- 卷首群像绘卷：卡片肖像即按此卷中的人物一一对应裁出 -->
+    <figure class="group-shot">
+      <img src="/portraits/group.jpg" alt="鬼王与上弦群像绘卷" />
+      <figcaption>上 弦 群 像 绘 卷　／　下列诸鬼肖像皆取自此卷</figcaption>
+    </figure>
+
     <div class="grid">
       <article v-for="d in UPPER_MOONS" :key="d.id" class="moon" :style="themeVars(d)">
+        <!-- 按群像绘卷中该角色所在位置裁出的肖像 -->
+        <div class="moon-photo" :class="{ 'is-empty': !d.portrait }">
+          <img v-if="d.portrait" :src="d.portrait" :alt="d.name" />
+          <template v-else>
+            <span>画 像 未 收 録</span>
+            <small>群像绘卷中未见此鬼，待补肖像</small>
+          </template>
+        </div>
         <div class="moon-top">
           <div class="rank-badge"><span>{{ d.rankShort }}</span></div>
           <div class="rank-note">{{ d.rank }}　·　{{ d.rankNote }}</div>
@@ -119,7 +138,7 @@ function logout() {
 
         <div class="moon-foot">
           <div class="stat">
-            <span class="label">威胁</span><b class="stars">{{ stars(d.difficulty) }}</b>
+            <span class="label">威胁</span><b class="rank-stars">{{ stars(d.difficulty) }}</b>
             <span class="label hp">体力</span><b>{{ d.hp }}</b>
           </div>
           <button type="button" class="fight-btn" @click="challenge(d)">拔 刀 · 讨 伐</button>
@@ -190,7 +209,7 @@ function logout() {
 }
 .stat{font-size:11px;letter-spacing:.1em;color:#b9a99b;display:flex;align-items:center;gap:8px}
 .stat b{font-weight:400;color:var(--c1,#d4af37);letter-spacing:.16em}
-.stars{font-size:12px}
+.rank-stars{font-size:12px}
 .stat .hp{margin-left:10px}
 .fight-btn{
   font-family:inherit;font-size:11.5px;letter-spacing:.2em;cursor:pointer;
@@ -206,7 +225,7 @@ function logout() {
 
 /* ---------- 鬼王大卡 ---------- */
 .king{
-  position:relative;display:grid;grid-template-columns:minmax(230px,.85fr) 2fr;gap:0;
+  position:relative;display:grid;grid-template-columns:minmax(190px,.8fr) minmax(230px,.85fr) 2fr;gap:0;
   border:1px solid var(--line);border-left:3px solid var(--c1);
   border-radius:14px;overflow:hidden;
   background:
@@ -217,6 +236,26 @@ function logout() {
 .king::after{
   content:"";position:absolute;inset:0;pointer-events:none;opacity:.05;
   background-image:repeating-linear-gradient(45deg,transparent 0 20px,var(--c1) 20px 21px);
+}
+/* 鬼王肖像：独立成列铺满整卡，取景略偏上以突出面部 */
+.king-photo{
+  position:relative;overflow:hidden;min-height:320px;
+  border-right:1px solid var(--line);
+  background:linear-gradient(180deg,var(--deep),rgba(8,5,7,.9));
+}
+.king-photo img{
+  width:100%;height:100%;display:block;object-fit:cover;object-position:center 24%;
+  filter:saturate(.96) contrast(1.03);
+}
+.king-photo::after{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(180deg,transparent 42%,rgba(8,5,7,.35) 70%,rgba(8,5,7,.82));
+}
+.photo-tag{
+  position:absolute;z-index:2;left:18px;bottom:16px;
+  font-size:10px;letter-spacing:.28em;color:#f6e3a1;
+  padding:5px 10px;border:1px solid var(--line);border-radius:3px;
+  background:rgba(8,5,7,.55);backdrop-filter:blur(3px);
 }
 .king-left{
   padding:34px 30px;display:flex;flex-direction:column;align-items:flex-start;gap:26px;
@@ -259,8 +298,52 @@ function logout() {
 .section-label i{flex:1;height:1px;background:linear-gradient(90deg,rgba(212,175,55,.5),transparent)}
 .section-label small{font-family:Georgia,serif;font-size:10px;letter-spacing:.24em;color:#8c7f78}
 
+/* ---------- 卷首群像绘卷 ---------- */
+.group-shot{
+  position:relative;height:320px;margin:0 0 22px;overflow:hidden;
+  border:1px solid rgba(246,227,161,.28);border-radius:12px;
+  box-shadow:0 18px 50px rgba(0,0,0,.55);
+}
+.group-shot img{
+  width:100%;height:100%;display:block;object-fit:cover;object-position:center 15%;
+  filter:saturate(.94) contrast(1.02);
+}
+.group-shot::after{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:
+    linear-gradient(90deg,rgba(8,5,7,.5),transparent 42%,rgba(8,5,7,.25)),
+    linear-gradient(0deg,rgba(8,5,7,.88),transparent 52%);
+}
+.group-shot figcaption{
+  position:absolute;z-index:2;left:24px;bottom:18px;
+  font-size:11px;letter-spacing:.24em;color:#f6e3a1;
+  text-shadow:0 2px 12px rgba(0,0,0,.9);
+}
+
 /* ---------- 上弦卡片 ---------- */
 .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+/* 卡片肖像：按群像绘卷中对应人物裁切，底部渐隐融入卡面 */
+.moon-photo{
+  position:relative;height:172px;margin-bottom:18px;overflow:hidden;
+  border:1px solid var(--line);border-radius:8px;
+  background:#08050a;box-shadow:inset 0 0 30px rgba(0,0,0,.6);
+}
+.moon-photo img{
+  width:100%;height:100%;display:block;object-fit:cover;object-position:center 28%;
+  transition:transform .5s ease;
+}
+.moon:hover .moon-photo img{transform:scale(1.06)}
+.moon-photo::after{
+  content:"";position:absolute;left:0;right:0;bottom:0;height:62px;pointer-events:none;
+  background:linear-gradient(transparent,rgba(8,5,7,.82));
+}
+.moon-photo.is-empty{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;
+  background:repeating-linear-gradient(45deg,rgba(246,227,161,.025) 0 12px,transparent 12px 24px);
+}
+.moon-photo.is-empty span{font-size:13px;letter-spacing:.3em;color:var(--c1);opacity:.9}
+.moon-photo.is-empty small{font-size:10px;letter-spacing:.14em;color:#7d6f68}
+.moon-photo.is-empty::after{display:none}
 .moon{
   position:relative;display:flex;flex-direction:column;
   padding:24px 22px 20px;border-radius:12px;
@@ -302,6 +385,7 @@ function logout() {
 @media(max-width:1000px){
   .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
   .king{grid-template-columns:1fr}
+  .king-photo{height:240px;min-height:0;border-right:0;border-bottom:1px solid var(--line)}
   .king-left{flex-direction:row;align-items:center;border-right:0;border-bottom:1px solid var(--line);padding:24px}
   .king-body .meta-row{grid-template-columns:1fr}
 }
@@ -313,6 +397,9 @@ function logout() {
   .king-body{padding:22px 20px}
   .king-foot{gap:14px}
   .moon{padding:20px 18px}
+  .group-shot{height:220px}
+  .group-shot figcaption{left:16px;bottom:14px;font-size:10px;letter-spacing:.14em}
+  .moon-photo{height:150px}
 }
 @media(prefers-reduced-motion:reduce){
   .moon,.fight-btn{transition:none}
