@@ -10,8 +10,8 @@ onMounted(() => {
 </script>
 
 <template>
-  <!-- 全局背景固定不动，页面切换只影响上层卡片 -->
-  <SceneBackground />
+  <!-- 全局背景固定不动，页面切换只影响上层卡片；图鉴页内容密集，人物需退为淡背景 -->
+  <SceneBackground :class="{ 'scene-codex': $route.path === '/demons' }" />
   <!-- 图鉴页内容较长，切换为顶部对齐 + 独立滚动，避免 flex 居中裁掉页头 -->
   <div class="wrap" :class="{ 'wrap-codex': $route.path === '/demons' }">
     <router-view v-slot="{ Component }">

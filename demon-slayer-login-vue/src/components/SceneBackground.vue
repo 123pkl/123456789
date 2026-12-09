@@ -137,6 +137,9 @@ onBeforeUnmount(() => {
       <path fill="#050203" d="M0 500 L120 420 L260 480 L400 430 L560 495 L720 440 L880 490 L1040 430 L1200 480 L1200 500 Z"/>
     </svg>
 
+    <!-- 人物立绘：炭治郎 · 水之呼吸（山脉之上、粒子与暗角之下） -->
+    <div class="portrait"></div>
+
     <div class="pattern"></div>
     <canvas ref="canvasEl"></canvas>
     <div class="vignette"></div>

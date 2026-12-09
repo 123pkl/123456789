@@ -24,7 +24,7 @@ npm install
 npm run dev
 ```
 
-`vite.config.js` 已配置代理：`/api` → `http://localhost:8081`，无需关心跨域（后端 `@CrossOrigin` 也已兜底）。
+`vite.config.js` 已配置代理：`/api` → `http://192.168.68.13:8081`，无需关心跨域（后端 `@CrossOrigin` 也已兜底）。
 后端接口实现见 `D:\workSpace\springBootTest\...\AuthController.java`（ping / register / login / me）。
 
 可用演示账号：
@@ -64,7 +64,7 @@ npm install
 npm run dev
 ```
 
-浏览器打开终端提示的地址（默认 http://localhost:5173）。
+浏览器打开终端提示的地址（默认 http://192.168.68.13:5173）。
 
 ## 构建
 

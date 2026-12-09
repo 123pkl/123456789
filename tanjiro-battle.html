@@ -109,26 +109,17 @@ body{
 canvas#fx{position:absolute;inset:0;z-index:3;pointer-events:none}
 
 /* ============ 人物 ============ */
-.fighter{position:absolute;left:52%;top:50%;width:min(74vh,700px);height:min(88vh,820px);
+.fighter{position:absolute;left:55%;top:50%;width:min(66vh,620px);height:min(82vh,760px);
   transform:translate(-50%,-50%);z-index:4;pointer-events:none;
   animation:float 5.5s ease-in-out infinite}
 @keyframes float{0%,100%{transform:translate(-50%,-50%) translateY(0)}50%{transform:translate(-50%,-50%) translateY(-14px)}}
-.fighter svg{width:100%;height:100%;overflow:visible}
-.hair{fill:#1b1116}
-.hair2{fill:#2b171c}
-.skin{fill:#d9a988}
-.skinShade{fill:#b98768}
-.cloth{fill:url(#ichimatsu)}
-.clothDark{fill:#0a1a16}
-.eyeLine{stroke:var(--c3);stroke-width:4;fill:none;stroke-linecap:round;filter:drop-shadow(0 0 7px var(--c1))}
-.blade{fill:url(#bladeGrad);stroke:var(--c3);stroke-width:1.2;filter:drop-shadow(0 0 10px var(--c1)) drop-shadow(0 0 26px var(--glow))}
-.bladeEdge{stroke:#fff;stroke-width:2;fill:none;opacity:.9;filter:drop-shadow(0 0 8px var(--c1))}
-.mark{fill:var(--c2);filter:drop-shadow(0 0 9px var(--c1)) drop-shadow(0 0 20px var(--glow));animation:markPulse 2.6s ease-in-out infinite}
-@keyframes markPulse{0%,100%{opacity:.75}50%{opacity:1}}
-.earring{filter:drop-shadow(0 0 6px var(--c1))}
-.hilt{fill:#20272b;stroke:var(--line);stroke-width:1}
-.guard{fill:#3a2a1c;stroke:var(--c1);stroke-width:1.5;filter:drop-shadow(0 0 6px var(--c1))}
-.hand{fill:#d9a988}
+.fighter img{
+  width:100%;height:100%;object-fit:contain;display:block;
+  /* 四周强羽化：让立绘自带的深色底与舞台背景无缝融合，避免矩形硬边 */
+  -webkit-mask-image:radial-gradient(ellipse 62% 66% at 50% 46%,#000 36%,rgba(0,0,0,.55) 66%,transparent 90%);
+  mask-image:radial-gradient(ellipse 62% 66% at 50% 46%,#000 36%,rgba(0,0,0,.55) 66%,transparent 90%);
+  filter:drop-shadow(0 0 46px rgba(28,150,220,.28)) saturate(1.05)
+}
 
 /* ============ 文字 ============ */
 .topbar{position:absolute;top:0;left:0;right:0;z-index:8;display:flex;align-items:center;justify-content:space-between;
@@ -357,95 +348,9 @@ canvas#fx{position:absolute;inset:0;z-index:3;pointer-events:none}
     <div class="scar s1"></div>
     <div class="scar s2"></div>
 
-    <!-- 炭治郎 · 风格化半身像 -->
+    <!-- 炭治郎 · 水之呼吸 立绘 -->
     <div class="fighter">
-      <svg viewBox="0 0 600 660" aria-label="灶门炭治郎 持刀">
-        <defs>
-          <pattern id="ichimatsu" width="40" height="40" patternUnits="userSpaceOnUse">
-            <rect width="40" height="40" fill="#0c2a22"/>
-            <rect width="20" height="20" fill="#1d7a5c"/>
-            <rect x="20" y="20" width="20" height="20" fill="#1d7a5c"/>
-          </pattern>
-          <linearGradient id="bladeGrad" x1="0" y1="0" x2="1" y2="0">
-            <stop offset="0" stop-color="#101820"/>
-            <stop offset=".45" stop-color="#2c3b46"/>
-            <stop offset=".78" stop-color="#101820"/>
-            <stop offset="1" stop-color="#060b10"/>
-          </linearGradient>
-          <linearGradient id="faceShade" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0" stop-color="#e2b592"/>
-            <stop offset="1" stop-color="#a97658"/>
-          </linearGradient>
-        </defs>
-
-        <!-- 后发 / 肩部暗块 -->
-        <path class="hair" d="M168 300 C142 176 196 84 300 78 C404 84 458 176 432 300
-          C468 322 486 356 492 410 L108 410 C114 356 132 322 168 300 Z"/>
-
-        <!-- 羽织（市松格纹） -->
-        <path class="cloth" d="M104 418 C112 362 168 336 228 328 L372 328 C432 336 488 362 496 418
-          L548 660 L52 660 Z"/>
-        <!-- 领口 -->
-        <path class="clothDark" d="M228 328 L300 402 L372 328 L344 322 L300 366 L256 322 Z"/>
-        <path d="M242 336 L300 398 L358 336" fill="none" stroke="rgba(255,255,255,.18)" stroke-width="3"/>
-
-        <!-- 脸 -->
-        <path fill="url(#faceShade)" d="M212 208 C212 158 248 134 300 134 C352 134 388 158 388 208
-          L388 274 C388 322 352 354 300 354 C248 354 212 322 212 274 Z"/>
-        <!-- 下巴阴影 -->
-        <path class="skinShade" opacity=".35" d="M232 296 C258 336 342 336 368 296 C352 348 248 348 232 296 Z"/>
-
-        <!-- 头发：刘海与鬓角 -->
-        <path class="hair2" d="M202 224 C190 152 236 100 300 100 C364 100 410 152 398 224
-          C384 184 366 172 344 178 C322 150 282 156 262 184 C240 176 220 194 202 224 Z"/>
-        <path class="hair" d="M202 224 C196 186 206 152 224 132 C216 170 220 202 236 224 Z"/>
-        <path class="hair" d="M398 224 C404 186 394 152 376 132 C384 170 380 202 364 224 Z"/>
-        <path class="hair2" d="M262 184 C282 156 322 150 344 178 C326 168 306 172 292 190 C280 178 270 178 262 184 Z"/>
-        <path class="hair" d="M196 210 C186 258 190 306 206 336 L224 330 C210 296 208 252 214 220 Z"/>
-        <path class="hair" d="M404 210 C414 258 410 306 394 336 L376 330 C390 296 392 252 386 220 Z"/>
-
-        <!-- 额头火炎斑纹 -->
-        <path class="mark" d="M232 196 C238 172 230 158 244 142 C246 162 256 166 258 178
-          C266 158 262 146 272 136 C274 158 286 168 284 186 C278 202 252 210 232 196 Z"/>
-
-        <!-- 眉与眼 -->
-        <path d="M236 232 L282 226 M318 226 L364 232" stroke="#3a211c" stroke-width="6" stroke-linecap="round" fill="none"/>
-        <path class="eyeLine" d="M238 254 C256 244 274 244 286 252"/>
-        <path class="eyeLine" d="M314 252 C326 244 344 244 362 254"/>
-        <path d="M244 258 L282 252 M318 252 L356 258" stroke="#20120f" stroke-width="3" fill="none" opacity=".7"/>
-
-        <!-- 花牌耳饰 -->
-        <g class="earring">
-          <rect x="196" y="272" width="22" height="54" rx="2" fill="#f3ede0" stroke="var(--c1)" stroke-width="1.5"/>
-          <path d="M196 296 A11 11 0 0 1 218 296" fill="var(--c2)" opacity=".9"/>
-          <path d="M200 312 L214 326 M214 312 L200 326" stroke="var(--c2)" stroke-width="1.4"/>
-          <rect x="382" y="272" width="22" height="54" rx="2" fill="#f3ede0" stroke="var(--c1)" stroke-width="1.5"/>
-          <path d="M382 296 A11 11 0 0 1 404 296" fill="var(--c2)" opacity=".9"/>
-          <path d="M386 312 L400 326 M400 312 L386 326" stroke="var(--c2)" stroke-width="1.4"/>
-        </g>
-
-        <!-- 手臂 -->
-        <path class="cloth" d="M108 452 C96 500 118 548 176 566 L246 546 L228 500 L166 492 Z"/>
-        <path class="cloth" d="M492 452 C504 500 482 548 424 566 L354 546 L372 500 L434 492 Z"/>
-
-        <!-- 日轮刀：柄 / 镡 / 刀身 -->
-        <g>
-          <path class="hilt" d="M96 596 L232 534 L242 556 L106 618 Z"/>
-          <path d="M108 594 L228 540 M116 602 L236 548" stroke="var(--line)" stroke-width="2" fill="none"/>
-          <ellipse class="guard" cx="248" cy="540" rx="13" ry="24" transform="rotate(-25 248 540)"/>
-          <path class="blade" d="M256 522 L548 386 L572 392 L268 546 Z"/>
-          <path class="bladeEdge" d="M256 522 L548 386"/>
-          <path d="M548 386 L572 392 L560 402 Z" fill="var(--c3)" opacity=".85"/>
-        </g>
-
-        <!-- 握刀的手 -->
-        <path class="hand" d="M206 522 C222 510 248 514 256 528 C264 542 250 558 232 558 C214 558 200 540 206 522 Z"/>
-        <path class="hand" d="M356 528 C372 516 396 520 402 534 C408 548 394 562 378 562 C362 562 350 544 356 528 Z" opacity=".9"/>
-
-        <!-- 刀光流线 -->
-        <path d="M270 520 L548 388" stroke="#fff" stroke-width="1" opacity=".5" fill="none"
-          filter="drop-shadow(0 0 6px var(--c1))"/>
-      </svg>
+      <img src="./tanjiro-bg.png" alt="灶门炭治郎 · 水之呼吸" draggable="false">
     </div>
 
     <canvas id="fx"></canvas>
@@ -811,7 +716,7 @@ canvas#fx{position:absolute;inset:0;z-index:3;pointer-events:none}
     }catch(err){}
     // Vite 服务/部署后：根路径 + hash 路由；本地双击打开时回退到本机 dev server
     window.location.href = (location.protocol === 'file:')
-      ? 'http://localhost:5173/#/login'
+      ? 'http://192.168.68.13:5173/#/login'
       : '/#/login';
   });
 
@@ -839,7 +744,7 @@ canvas#fx{position:absolute;inset:0;z-index:3;pointer-events:none}
   }
   function goCodex(){
     window.location.href = (location.protocol === 'file:')
-      ? 'http://localhost:5173/#/demons' : '/#/demons';
+      ? 'http://192.168.68.13:5173/#/demons' : '/#/demons';
   }
   function applyTheme(t){
     // 覆盖 stage 上的主题变量；inline style 优先于 [data-mode=fire] 规则

@@ -67,6 +67,43 @@ body{
 /* 云纹 */
 .clouds{position:absolute;left:0;right:0;top:8%;height:40%;opacity:.10;pointer-events:none}
 
+/* 人物立绘：炭治郎 · 水之呼吸（右侧大图，边缘羽化融入暗色场景） */
+.portrait{
+  position:absolute;inset:0;pointer-events:none;
+  background:url('/tanjiro-bg.png') no-repeat right center / auto 100%;
+  -webkit-mask-image:radial-gradient(ellipse 62% 78% at 76% 48%,#000 46%,rgba(0,0,0,.5) 72%,transparent 100%);
+  mask-image:radial-gradient(ellipse 62% 78% at 76% 48%,#000 46%,rgba(0,0,0,.5) 72%,transparent 100%);
+  opacity:.9;
+  filter:saturate(1.06) contrast(1.04);
+  animation:portraitIn 1.5s cubic-bezier(.16,1,.3,1) both;
+}
+@keyframes portraitIn{
+  from{opacity:0;transform:scale(1.04)}
+  to  {opacity:.9;transform:none}
+}
+@media(max-width:680px){
+  /* 小屏时人物退为淡背景，避免遮挡居中的表单卡片 */
+  .portrait{
+    background-size:auto 78%;background-position:center bottom;
+    opacity:.42;
+    -webkit-mask-image:radial-gradient(ellipse 92% 62% at 50% 72%,#000 40%,transparent 100%);
+    mask-image:radial-gradient(ellipse 92% 62% at 50% 72%,#000 40%,transparent 100%);
+  }
+  @keyframes portraitIn{from{opacity:0;transform:scale(1.04)}to{opacity:.42;transform:none}}
+}
+
+/* 恶鬼录图鉴页：内容铺满整页且较长，人物进一步压暗、收缩到右下，
+   避免右上角席位小字与卡片区被亮色立绘干扰 */
+.scene-codex .portrait{
+  animation:none;                 /* 关掉入场动画，否则其 to{opacity:.9} 会覆盖下面的低透明度 */
+  opacity:.26;
+  background-size:auto 86%;
+  background-position:right bottom;
+  filter:saturate(.8) contrast(1.02) brightness(.85);
+  -webkit-mask-image:radial-gradient(ellipse 58% 62% at 84% 66%,#000 24%,transparent 88%);
+  mask-image:radial-gradient(ellipse 58% 62% at 84% 66%,#000 24%,transparent 88%);
+}
+
 /* 麻叶纹样 */
 .pattern{
   position:absolute;inset:0;opacity:.045;pointer-events:none;

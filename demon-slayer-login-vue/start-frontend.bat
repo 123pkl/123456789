@@ -40,9 +40,9 @@ echo Starting frontend...
 timeout /t 8 /nobreak >nul
 echo.
 echo ============================================================
-echo  Open:     http://localhost:5173/
-echo  Login:    http://localhost:5173/#/login
-echo  Register: http://localhost:5173/#/register
+echo  Open:     http://192.168.68.13:5173/
+echo  Login:    http://192.168.68.13:5173/#/login
+echo  Register: http://192.168.68.13:5173/#/register
 echo.
 echo  NOTE: frontend depends on backend (8081). Start backend first.
 echo  Frontend logs are in the separate window "Frontend-5173".
