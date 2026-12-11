@@ -81,6 +81,24 @@ body{
   from{opacity:0;transform:scale(1.04)}
   to  {opacity:.9;transform:none}
 }
+
+/* 登录页左侧立绘：仅 /login 生效，与右侧立绘对称，边缘羽化融入暗色场景 */
+.portrait-left{display:none}
+.scene-login .portrait-left{
+  display:block;
+  position:absolute;inset:0;pointer-events:none;
+  background:url('/left-portrait.png') no-repeat -16vw center / auto 100%;
+  -webkit-mask-image:radial-gradient(ellipse 46% 74% at 22% 50%,#000 42%,rgba(0,0,0,.55) 70%,transparent 100%);
+  mask-image:radial-gradient(ellipse 46% 74% at 22% 50%,#000 42%,rgba(0,0,0,.55) 70%,transparent 100%);
+  opacity:.9;
+  filter:saturate(1.06) contrast(1.04);
+  animation:portraitIn 1.5s cubic-bezier(.16,1,.3,1) both;
+}
+@media(max-width:680px){
+  /* 小屏维持原有排版，左侧立绘不参与，避免与淡背景、居中卡片叠加 */
+  .scene-login .portrait-left{display:none}
+}
+
 @media(max-width:680px){
   /* 小屏时人物退为淡背景，避免遮挡居中的表单卡片 */
   .portrait{
@@ -407,3 +425,91 @@ canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 @media(prefers-reduced-motion:reduce){
   *{animation-duration:.001ms!important;transition-duration:.001ms!important}
 }
+
+/* ================= 登录页：整屏新图背景 + 透明登录板块 =================
+   仅 .scene-login / .wrap-login 生效（App.vue 按 /login 路由挂载），
+   注册页、恶鬼录、战斗页沿用原有样式，完全不受影响 */
+.scene-login{background:#05070d}
+/* 背景图独立成层做缓慢推近 + 平移（Ken Burns），并带轻微亮度呼吸 */
+.scene-login::before{
+  content:"";position:absolute;inset:-3%;pointer-events:none;
+  background:url('/login-bg.jpg') no-repeat center center / cover;
+  animation:bgKenBurns 18s ease-in-out infinite alternate;
+  will-change:transform,filter;
+}
+@keyframes bgKenBurns{
+  0%  {transform:scale(1.02) translate3d(-.5%,.35%,0);filter:brightness(.95) saturate(1)}
+  50% {filter:brightness(1.05) saturate(1.06)}
+  100%{transform:scale(1.10) translate3d(.6%,-.45%,0);filter:brightness(1) saturate(1.02)}
+}
+/* 中心对撞爆点呼吸光晕 + 两道反向流动的斜光带，叠加在画面之上不遮挡主体 */
+.scene-login::after{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:
+    radial-gradient(circle at 50% 50%,rgba(255,255,255,.30),rgba(90,180,255,.14) 14%,transparent 34%),
+    linear-gradient(115deg,transparent 38%,rgba(255,220,170,.10) 48%,transparent 58%),
+    linear-gradient(65deg,transparent 42%,rgba(120,200,255,.10) 50%,transparent 60%);
+  background-size:100% 100%,220% 220%,200% 200%;
+  mix-blend-mode:screen;
+  animation:energyPulse 3.8s ease-in-out infinite,lightSweep 11s linear infinite;
+}
+@keyframes energyPulse{0%,100%{opacity:.4}50%{opacity:.9}}
+@keyframes lightSweep{
+  0%  {background-position:0 0,-60% -60%,60% -60%}
+  100%{background-position:0 0,60% 60%,-60% 60%}
+}
+/* 登录页粒子层：位于背景(z0)与内容(z2)之间，不拦截交互 */
+.login-particles{position:fixed;inset:0;z-index:1;pointer-events:none;width:100%;height:100%}
+/* 隐藏原来的装饰层，让新图完整呈现 */
+.scene-login .sky,
+.scene-login .stars,
+.scene-login .sun,
+.scene-login .mountains,
+.scene-login .clouds,
+.scene-login .pattern,
+.scene-login .portrait,
+.scene-login .portrait-left,
+.scene-login canvas{display:none}
+/* 暗角减弱，只在四周边缘轻微压暗，不干扰画面主体 */
+.scene-login .vignette{
+  background:radial-gradient(125% 95% at 50% 46%,transparent 62%,rgba(2,3,8,.42) 100%);
+}
+
+/* 登录板块透明化：去掉底板、边框、阴影、四角装饰与毛玻璃 */
+.wrap-login .card{
+  background:transparent;
+  border:0;
+  border-radius:0;
+  box-shadow:none;
+  backdrop-filter:none;
+  -webkit-backdrop-filter:none;
+}
+.wrap-login .corner{display:none}
+/* 文字用描边式深色阴影托底，保证在亮色画面上清晰，且不铺任何底板 */
+.wrap-login .card *{
+  text-shadow:0 1px 3px rgba(0,0,0,.9),0 0 10px rgba(0,0,0,.75);
+}
+.wrap-login .brand h1{
+  background:none;
+  -webkit-background-clip:initial;background-clip:initial;
+  color:#fff8e8;
+  text-shadow:0 2px 6px rgba(0,0,0,.95),0 0 22px rgba(0,0,0,.85),0 0 40px rgba(230,57,70,.45);
+}
+.wrap-login .field label,
+.wrap-login .brand .tag,
+.wrap-login .brand .en,
+.wrap-login .divider,
+.wrap-login .row,
+.wrap-login .remember,
+.wrap-login .signup,
+.wrap-login .footnote,
+.wrap-login .codex-entry{color:#fff6e6}
+/* 输入框只留极淡底色 + 亮边框用于可辨识，不做模糊，背景清晰透出 */
+.wrap-login .field input{
+  background:rgba(4,8,16,.2);
+  border-color:rgba(246,227,161,.55);
+  color:#fff;
+  backdrop-filter:none;
+  -webkit-backdrop-filter:none;
+}
+.wrap-login .field input::placeholder{color:rgba(246,239,228,.65)}
