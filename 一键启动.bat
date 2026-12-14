@@ -79,9 +79,9 @@ set TRIES=0
 :wait_loop
 set /a TRIES+=1
 if %TRIES% GTR 90 goto :wait_timeout
-curl -s --noproxy "*" http://192.168.68.13:8081/api/auth/ping 2>nul | findstr /C:"pong" >nul
+curl -s --noproxy "*" http://192.168.68.69:8081/api/auth/ping 2>nul | findstr /C:"pong" >nul
 if errorlevel 1 goto :wait_tick
-curl -s -f -o NUL --noproxy "*" http://192.168.68.13:5173/ >nul 2>&1
+curl -s -f -o NUL --noproxy "*" http://192.168.68.69:5173/ >nul 2>&1
 if errorlevel 1 goto :wait_tick
 goto :ready
 
@@ -103,14 +103,14 @@ echo       Both services are UP after ~%TRIES%s.
 echo.
 echo ============================================================
 echo   READY
-echo   Login    : http://192.168.68.13:5173/#/login
-echo   Register: http://192.168.68.13:5173/#/register
-echo   Battle  : http://192.168.68.13:5173/tanjiro-battle.html
-echo   Backend : http://192.168.68.13:8081/api/auth/ping
+echo   Login    : http://192.168.68.69:5173/#/login
+echo   Register: http://192.168.68.69:5173/#/register
+echo   Battle  : http://192.168.68.69:5173/tanjiro-battle.html
+echo   Backend : http://192.168.68.69:8081/api/auth/ping
 echo   Logs    : windows "Kimetsu-Backend-8081" / "Kimetsu-Frontend-5173"
 echo   Stop    : close the two log windows, or use the desktop STOP shortcut
 echo ============================================================
-start "" "http://192.168.68.13:5173/#/login"
+start "" "http://192.168.68.69:5173/#/login"
 echo.
 echo This window closes automatically; the services keep running.
 timeout /t 10 /nobreak >nul

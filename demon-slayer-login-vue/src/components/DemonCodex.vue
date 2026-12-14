@@ -1,9 +1,14 @@
 <script setup>
+import { onMounted } from 'vue'
 import { useRouter } from 'vue-router'
 import { ALL_DEMONS, DEMON_KING, UPPER_MOONS, setChallenge } from '../data/demons.js'
 import { clearSession } from '../utils/accounts.js'
+import { completeQuest } from '../utils/quests.js'
 
 const router = useRouter()
+
+// 进入恶鬼录即完成当日「查阅恶鬼录」任务
+onMounted(() => completeQuest('codex'))
 
 /** 把每个鬼的配色注入卡片，供 scoped 样式里的 var(--c1) 等使用 */
 function themeVars(d) {
@@ -51,6 +56,7 @@ function logout() {
         </div>
       </div>
       <div class="head-actions">
+        <button type="button" class="ghost-btn" @click="router.push('/arcade')">✦ 任务 · 小游戏</button>
         <button type="button" class="ghost-btn" @click="backToLogin">← 返回登录</button>
         <button type="button" class="ghost-btn" @click="logout">退出登录</button>
       </div>

@@ -28,15 +28,15 @@
 
 - **战斗页**：项目根目录 `tanjiro-battle.html`，独立单文件 HTML（自带 CSS/JS，全屏呼吸特效），**不复制**。
   由 `vite.config.js` 里的 `battlePage()` 插件挂到 `/tanjiro-battle.html`：dev 用中间件实时读盘，build 用 `generateBundle` 输出进 `dist/`。
-  因此它与登录应用**同源**（都是 `192.168.68.13:5173`），能读到同一份 `localStorage` 登录态。
+  因此它与登录应用**同源**（都是 `192.168.68.69:5173`），能读到同一份 `localStorage` 登录态。
 - **登录 → 战场**：登录成功遮罩（含演示账号）新增「拔刀 · 进入战场」按钮 → `window.location.href='/tanjiro-battle.html'`（`LoginCard.vue` 的 `enterBattle()`）。
 - **战场 → 登录**：战斗页 topbar 显示当前队员名与呼吸流派（读 `kimetsu_session_v1`），
   「← 返回登录 / 退出」按钮清除 `kimetsu_session_v1` + `kimetsu_token_v1` 并跳 `/#/login`。未登录直接打开则显示「未入队 · 体验模式」，可正常浏览特效。
-- 本地双击 `tanjiro-battle.html`（`file:` 协议）时，返回按钮回退到 `http://192.168.68.13:5173/#/login`。
+- 本地双击 `tanjiro-battle.html`（`file:` 协议）时，返回按钮回退到 `http://192.168.68.69:5173/#/login`。
 
 ## 一·补二、恶鬼录与讨伐模式（2026-12-04 新增）
 
-- **入口**：`http://192.168.68.13:5173/#/demons`（hash 路由，**无需登录**）。
+- **入口**：`http://192.168.68.69:5173/#/demons`（hash 路由，**无需登录**）。
   登录卡片底部有「◈ 恶鬼录」入口，登录成功遮罩另有「选择对手」按钮。
 - **内容**：鬼王「鬼舞辻无惨」独立大卡 + 上弦七张卡（黑死牟 / 童磨 / 猗窝座 /
   半天狗 / 鸣女 / 玉壶 / 堕姬·妓夫太郎）。半天狗标「前任」、鸣女标「继任」，
@@ -60,6 +60,19 @@
   （`height:100vh; align-items:flex-start; overflow-y:auto`），
   否则 flex 居中会把页头裁掉、滚不到顶部。
 
+## 一·补三、队士任务与小游戏（2026-12-14 新增）
+
+- **入口**：`http://192.168.68.69:5173/#/arcade`；登录页、恶鬼录页头均有入口，无需登录。
+- **单一数据源**：`src/utils/quests.js` 定义 5 项每日任务、奖励、本地存储与领取逻辑；
+  `src/components/QuestArcade.vue` 同时承载任务中心、奖励钱包和两个小游戏。
+- **小游戏**：记忆试炼（12 张牌 / 6 组呼吸纹章）、呼吸节拍（九宫格 20 秒命中 8 次）；
+  通关自动调用 `completeQuest()`，但奖励需在任务页点击领取。
+- **奖励**：勾玉、称号、道具与阶级（见习队士→正式队士→柱候补→柱→传说剑士），
+  状态存 `localStorage['kimetsu_quests_v1']`，任务按自然日重置，累计奖励永久保留。
+- **自动完成任务**：登录成功/演示登录完成 `login`；进入恶鬼录完成 `codex`；
+  讨伐胜利在 `tanjiro-battle.html` 的 `victory()` 写入 `kimetsu_battle_victory_v1`，
+  任务中心挂载时由 `syncBattleVictory()` 同步完成 `battle` 任务。
+
 ## 二、一键启动（用户说「启动项目」就做这个）
 
 **首选：双击桌面 `启动鬼灭项目.bat`**；停止用桌面 `停止鬼灭项目.bat`。
@@ -77,7 +90,7 @@
 6. **健康轮询**：每秒检查 `/api/auth/ping` 返回 `pong` 且前端首页 200，最多 90 秒，
    而不是固定等 12 秒；轮询延时用 `ping -n 2 127.0.0.1`
    （`timeout /t` 在 stdin 被重定向时会失效，导致轮询空转、假超时）；
-7. 就绪后打印地址并自动打开 `http://192.168.68.13:5173/#/login`，启动窗口 10 秒后自动关闭。
+7. 就绪后打印地址并自动打开 `http://192.168.68.69:5173/#/login`，启动窗口 10 秒后自动关闭。
 
 `node_modules` 缺失时会自动 `npm install`。后端源码目录、jar 名、前端目录都写在
 bat 开头几行 `set "XXX=..."` 里，项目迁移时只改这几行。
@@ -139,6 +152,8 @@ npm run dev
 | 后端 `pom.xml` | web / thymeleaf / devtools / test，**无 jdbc、无 mysql** |
 | 前端 `src/utils/accounts.js` | `/api/auth` 封装、token 存储、`verifySession()` |
 | 前端 `src/data/demons.js` | 上弦/鬼王资料单一数据源 + localStorage 传递（`setChallenge`） |
+| 前端 `src/utils/quests.js` | 每日任务、奖励、称号、勾玉与 localStorage 状态 |
+| 前端 `src/components/QuestArcade.vue` | 任务中心 + 记忆试炼 / 呼吸节拍两个小游戏 |
 | 前端 `src/components/DemonCodex.vue` | 恶鬼录图鉴页（路由 `/demons`） |
 | 前端 `src/router/index.js` | 路由：`/login`、`/register`、`/demons` |
 | 前端 `vite.config.js` | 代理 `/api` → 8081；挂载根目录 `tanjiro-battle.html` |
@@ -150,17 +165,17 @@ npm run dev
 ## 六、自检命令
 
 ```bash
-curl --noproxy '*' http://192.168.68.13:8081/api/auth/ping
-curl --noproxy '*' http://192.168.68.13:5173/api/auth/ping
-curl --noproxy '*' -X POST http://192.168.68.13:5173/api/auth/login \
+curl --noproxy '*' http://192.168.68.69:8081/api/auth/ping
+curl --noproxy '*' http://192.168.68.69:5173/api/auth/ping
+curl --noproxy '*' -X POST http://192.168.68.69:5173/api/auth/login \
   -H "Content-Type: application/json" -d '{"name":"灶门炭治郎","password":"123456"}'
 
 # 新增页面（hash 路由由前端处理，直接 curl 只会拿到 index.html）
-curl --noproxy '*' -o /dev/null -w '%{http_code}\n' 'http://192.168.68.13:5173/#/demons'
-curl --noproxy '*' 'http://192.168.68.13:5173/tanjiro-battle.html?demon=akaza' | grep -c foePanel
+curl --noproxy '*' -o /dev/null -w '%{http_code}\n' 'http://192.168.68.69:5173/#/demons'
+curl --noproxy '*' 'http://192.168.68.69:5173/tanjiro-battle.html?demon=akaza' | grep -c foePanel
 npm run build   # 在 demon-slayer-login-vue 下，验证图鉴组件可构建
 ```
-本机有 `HTTP_PROXY`，`curl 192.168.68.13` 会被干扰，**必须加 `--noproxy '*'`**。
+本机有 `HTTP_PROXY`，`curl 192.168.68.69` 会被干扰，**必须加 `--noproxy '*'`**。
 新增功能的真实渲染 / 交互可用系统自带 Chrome 无头模式 + CDP 验证，无需额外下载浏览器。
 
 ## 七、测试账号

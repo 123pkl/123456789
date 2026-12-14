@@ -716,7 +716,7 @@ canvas#fx{position:absolute;inset:0;z-index:3;pointer-events:none}
     }catch(err){}
     // Vite 服务/部署后：根路径 + hash 路由；本地双击打开时回退到本机 dev server
     window.location.href = (location.protocol === 'file:')
-      ? 'http://192.168.68.13:5173/#/login'
+      ? 'http://192.168.68.69:5173/#/login'
       : '/#/login';
   });
 
@@ -744,7 +744,7 @@ canvas#fx{position:absolute;inset:0;z-index:3;pointer-events:none}
   }
   function goCodex(){
     window.location.href = (location.protocol === 'file:')
-      ? 'http://192.168.68.13:5173/#/demons' : '/#/demons';
+      ? 'http://192.168.68.69:5173/#/demons' : '/#/demons';
   }
   function applyTheme(t){
     // 覆盖 stage 上的主题变量；inline style 优先于 [data-mode=fire] 规则
@@ -777,8 +777,21 @@ canvas#fx{position:absolute;inset:0;z-index:3;pointer-events:none}
     setTimeout(function(){ el.remove(); }, 1950);
     scene.classList.remove('shake'); void scene.offsetWidth; scene.classList.add('shake');
   }
+  /* 讨伐胜利写入当日记录，供「任务 · 小游戏」页同步并发放奖励 */
+  function recordQuestVictory(){
+    try{
+      var key = 'kimetsu_battle_victory_v1';
+      var list = JSON.parse(localStorage.getItem(key) || '[]');
+      if(!Array.isArray(list)) list = [];
+      var now = new Date();
+      var day = new Date(now.getTime() - now.getTimezoneOffset()*60000).toISOString().slice(0,10);
+      list.push({ day: day, id: challenge ? challenge.id : '', name: challenge ? challenge.name : '', at: now.toISOString() });
+      localStorage.setItem(key, JSON.stringify(list.slice(-50)));
+    }catch(err){}
+  }
   function victory(){
     cleared = true;
+    recordQuestVictory();
     var sec = Math.max(1, Math.round((Date.now() - startTime)/1000));
     document.getElementById('resultName').textContent = challenge.name + ' · 讨伐成功';
     document.getElementById('resultStats').textContent = '挥刀 ' + hits + ' 次 · 用时 ' + sec + ' 秒';

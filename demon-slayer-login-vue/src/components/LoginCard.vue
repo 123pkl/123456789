@@ -2,6 +2,7 @@
 import { ref, onMounted } from 'vue'
 import { useRouter } from 'vue-router'
 import { loginAccount, loginDemo, registeredCount } from '../utils/accounts.js'
+import { completeQuest } from '../utils/quests.js'
 
 const router = useRouter()
 const card = ref(null)
@@ -43,12 +44,14 @@ async function handleSubmit() {
     return
   }
   welcomeText.value = `${res.account.name}，你的日轮刀已点燃。愿呼吸不止，刀刃不熄。`
+  completeQuest('login')
   showOverlay.value = true
 }
 
 function handleDemo() {
   const res = loginDemo()
   welcomeText.value = `${res.account.name}，体验模式已开启。愿你斩断一切魑魅魍魉。`
+  completeQuest('login')
   showOverlay.value = true
 }
 
@@ -60,6 +63,11 @@ function enterBattle() {
 // 恶鬼录：查阅上弦鬼与鬼王、选择讨伐对象（无需登录即可访问）
 function goCodex() {
   router.push('/demons')
+}
+
+// 队士任务 / 小游戏 / 奖励中心
+function goArcade() {
+  router.push('/arcade')
 }
 </script>
 
@@ -117,6 +125,7 @@ function goCodex() {
 
     <div class="signup">尚无队籍？<router-link to="/register">申请加入鬼杀队</router-link></div>
     <div class="codex-entry"><router-link to="/demons">◈ 恶鬼录 · 查阅上弦鬼与鬼王，择其一拔刀讨伐</router-link></div>
+    <div class="codex-entry"><router-link to="/arcade">✦ 队士任务 · 小游戏与奖励</router-link></div>
     <div class="footnote">— 全集中 · 常中 · 呼吸 —</div>
 
     <!-- 登录成功遮罩：Teleport 挂载到 body，避免被卡片的 backdrop-filter 限制为局部定位 -->
@@ -128,6 +137,7 @@ function goCodex() {
         <div class="overlay-actions">
           <button class="overlay-primary" @click="enterBattle">拔 刀 · 进 入 战 场</button>
           <button class="overlay-ghost" @click="goCodex">◈ 恶鬼录 · 选择对手</button>
+          <button class="overlay-ghost" @click="goArcade">✦ 任务 · 小游戏</button>
           <button class="overlay-ghost" @click="showOverlay = false">稍 后</button>
         </div>
       </div>

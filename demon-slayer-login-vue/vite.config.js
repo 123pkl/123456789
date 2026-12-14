@@ -53,7 +53,7 @@ export default defineConfig({
     // 代理 /api 到 Spring Boot 后端，避免跨域（后端同时配置了 CORS 兜底）
     proxy: {
       '/api': {
-        target: 'http://192.168.68.13:8081',
+        target: 'http://192.168.68.69:8081',
         changeOrigin: true
       }
     }
